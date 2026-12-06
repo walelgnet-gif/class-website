@@ -669,3 +669,48 @@ a:focus-visible {
   }
 }
 
+.goal-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.goal-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.goal-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 8px;
+  color: #c9d3e6;
+}
+
+.remove-button {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: #ffe0c2;
+  color: #0b1426;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.remove-button:hover,
+.remove-button:focus-visible {
+  background-color: #38bdf8;
+}
+
+.remove-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}

@@ -39,7 +39,85 @@ if (toggleButton && certsPanel) {
   });
 }
 
+const goalForm = document.querySelector("#goal-form");
+const goalInput = document.querySelector("#goal-input");
+const goalList = document.querySelector("#goal-list");
+
+function addGoal(text) {
+  const item = document.createElement("li");
+  const goalText = document.createElement("span");
+  goalText.textContent = text;
+
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.className = "remove-button";
+  removeButton.textContent = "Remove";
+  removeButton.setAttribute("aria-label", "Remove " + text);
+
+  removeButton.addEventListener("click", function () {
+    item.remove();
+    goalInput.focus();
+  });
+
+  item.appendChild(goalText);
+  item.appendChild(removeButton);
+  goalList.appendChild(item);
+}
+
+if (goalForm && goalInput && goalList) {
+  const startingGoals = ["Google Cybersecurity Certificate", "Network security", "IT support"];
+
+  startingGoals.forEach(function (goal) {
+    addGoal(goal);
+  });
+
+  goalInput.addEventListener("input", function () {
+    if (goalInput.value.trim() !== "") {
+      setError(goalInput, "");
+    }
+  });
+
+  goalForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const newGoal = goalInput.value.trim();
+
+    if (newGoal === "") {
+      setError(goalInput, "Please type a skill or topic first.");
+      goalInput.focus();
+      return;
+    }
+
+    setError(goalInput, "");
+    addGoal(newGoal);
+    goalForm.reset();
+    goalInput.focus();
+  });
+}
+
 if (form) {
+  const messageCounter = document.createElement("p");
+  messageCounter.id = "message-counter";
+  messageCounter.textContent = "0 / 10 characters minimum";
+  messageCounter.style.margin = "0";
+  messageCounter.style.fontSize = "0.875rem";
+  messageCounter.style.color = "#c9d3e6";
+  messageInput.after(messageCounter);
+
+  function updateMessageCounter() {
+    const length = messageInput.value.trim().length;
+    messageCounter.textContent = length + " / 10 characters minimum";
+
+    if (length >= 10) {
+      messageCounter.style.color = "#7dd3fc";
+      messageInput.style.borderColor = "#38bdf8";
+    } else {
+      messageCounter.style.color = "#c9d3e6";
+      messageInput.style.borderColor = "";
+    }
+  }
+
+  messageInput.addEventListener("input", updateMessageCounter);
+
   nameInput.addEventListener("input", function () {
     if (nameInput.value.trim() !== "") {
       setError(nameInput, "");
@@ -105,6 +183,7 @@ if (form) {
     }
 
     form.reset();
+    updateMessageCounter();
     status.hidden = false;
   });
 }

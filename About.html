@@ -125,6 +125,23 @@
         </div>
       </section>
 
+         <section aria-labelledby="goals-heading">
+        <h2 id="goals-heading" class="section-title">What I am learning</h2>
+
+        <div class="card">
+          <form class="goal-form" id="goal-form" novalidate>
+            <div class="field">
+              <label for="goal-input">Add a skill or topic</label>
+              <input type="text" id="goal-input" name="goal" autocomplete="off">
+              <p class="error" id="goal-input-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="submit-button">Add to list</button>
+          </form>
+
+          <ul class="goal-list" id="goal-list" aria-live="polite"></ul>
+        </div>
+      </section> 
 
        <section aria-labelledby="contact-heading">
         <h2 id="contact-heading" class="section-title">Get in touch</h2>
