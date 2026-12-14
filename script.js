@@ -187,3 +187,32 @@ if (form) {
     status.hidden = false;
   });
 }
+
+
+const adviceButton = document.getElementById('advice-button');
+
+if (adviceButton) {
+  const adviceResult = document.getElementById('advice-result');
+  const adviceError = document.getElementById('advice-error');
+
+  adviceButton.addEventListener('click', () => {
+    adviceError.hidden = true;
+    adviceResult.textContent = 'Loading...';
+
+    fetch('https://api.adviceslip.com/advice', { cache: 'no-store' })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Server responded with status ' + response.status);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        adviceResult.textContent = data.slip.advice;
+      })
+      .catch((error) => {
+        adviceResult.textContent = '';
+        adviceError.textContent = 'Could not load advice. Please try again. (' + error.message + ')';
+        adviceError.hidden = false;
+      });
+  });
+}
